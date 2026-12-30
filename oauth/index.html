@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>TPA 熊貓團隊｜社群授權說明</title>
+<style>
+  :root{--ink:#1d2330;--mute:#6b7280;--line:#e5e7eb;--acc:#1d4ed8;--ok:#15803d}
+  *{box-sizing:border-box}
+  body{margin:0;font:16px/1.75 "Microsoft JhengHei","Noto Sans TC",system-ui,sans-serif;color:var(--ink);background:#f6f7f9}
+  main{max-width:760px;margin:0 auto;padding:28px 18px 60px}
+  h1{font-size:24px;margin:0 0 6px}
+  h2{font-size:18px;margin:32px 0 8px;padding-top:8px;border-top:1px solid var(--line)}
+  .lead{color:var(--mute);margin:0 0 18px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:12px 0}
+  .purpose{border-left:5px solid var(--acc)}
+  .codebox{display:none;background:#ecfdf5;border:1px solid #86efac}
+  .codebox.err{background:#fef2f2;border-color:#fca5a5}
+  textarea{width:100%;font:15px/1.4 ui-monospace,Consolas,monospace;padding:10px;border:1px solid var(--line);border-radius:8px;resize:none}
+  button{background:var(--acc);color:#fff;border:0;border-radius:8px;padding:10px 18px;font:inherit;cursor:pointer;margin-top:8px}
+  table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden;font-size:15px}
+  th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+  th{background:#f3f4f6;white-space:nowrap}
+  tr:last-child td{border-bottom:0}
+  ol,ul{padding-left:22px}
+  li{margin:4px 0}
+  .small{font-size:14px;color:var(--mute)}
+</style>
+</head>
+<body>
+<main>
+  <h1>TPA 熊貓團隊｜社群授權說明</h1>
+  <p class="lead">這是團隊內部的授權說明頁，不是公開宣傳頁。</p>
+
+  <div class="card purpose">
+    <b>這個頁面的用途</b><br>
+    本頁<b>僅供「TPA 熊貓團隊」內部審查使用</b>：團隊負責人要了解每位成員的社群帳號<b>有沒有發片、追蹤數變化、影片觀看數</b>，所以請成員授權「唯讀」存取。
+    我們<b>不會</b>用它替你發文、留言、私訊、按讚、刪除，也<b>不會</b>讀取你的私訊、留言內容或密碼。
+  </div>
+
+  <!-- 授權完成後，Meta／Threads 會把使用者帶回這個網址，並在網址上附 code。此處只把它顯示出來，不儲存、不傳送。 -->
+  <div class="card codebox" id="okbox">
+    <b>✅ 授權完成！請複製下面這串「授權碼」，傳給團隊負責人。</b>
+    <textarea id="code" rows="3" readonly></textarea>
+    <button id="copy" type="button">複製授權碼</button>
+    <div class="small">授權碼只有 1 小時有效、只能用一次，單獨拿到它沒有任何用處；請只傳給團隊負責人，不要貼到公開地方。</div>
+  </div>
+  <div class="card codebox err" id="errbox">
+    <b>⚠ 授權沒有完成</b>
+    <div id="errmsg"></div>
+    <div class="small">如果你是自己按了「取消」，不需要處理。如果你想授權卻出現這個畫面，請把本頁截圖傳給團隊負責人。</div>
+  </div>
+
+  <h2>我們會讀哪些資料（全部唯讀）</h2>
+  <table>
+    <tr><th>平台</th><th>讀取內容</th><th>需要你做什麼</th></tr>
+    <tr><td>YouTube</td><td>公開資料：訂閱數、影片發佈時間、觀看數</td><td>不用授權。只要提供頻道網址。</td></tr>
+    <tr><td>Instagram</td><td>公開資料：追蹤數、貼文／Reels 發佈時間、Reels 觀看數、按讚與留言數量</td><td>不用授權，但帳號必須是「專業帳號」（商業或創作者）。個人帳號讀不到。</td></tr>
+    <tr><td>Facebook 粉專</td><td>粉專追蹤數、貼文發佈時間與連結、影片觀看數</td><td>需要授權一次（要是該粉專的管理員）。</td></tr>
+    <tr><td>Threads</td><td>追蹤數、貼文發佈時間與連結、貼文觀看數</td><td>需要授權一次。</td></tr>
+  </table>
+  <p class="small">TikTok 不在監控範圍內。「海巡」（留言巡邏）沒有任何官方方式能讀到，所以也不追蹤。</p>
+
+  <h2>你要怎麼做（依平台）</h2>
+  <div class="card">
+    <b>步驟 1｜先把資料傳給團隊負責人</b>
+    <ul>
+      <li>你的各平台帳號網址（YouTube 頻道、IG、FB 粉專、Threads）。沒有的平台就說沒有。</li>
+      <li>你的 IG 是不是「專業帳號」？不確定的話，IG → 設定 → 帳號類型和工具 → 切換為專業帳號（免費）。</li>
+      <li>你是不是 FB 粉專的<b>管理員</b>？（不是管理員的話無法授權，請告訴負責人。）</li>
+    </ul>
+  </div>
+  <div class="card">
+    <b>步驟 2｜Threads（需要兩小步）</b>
+    <ol>
+      <li>負責人會先把你加成 App 的「Threads 測試人員」。接著請到 Threads 的 <b>設定 → 帳號 → 網站權限（Website permissions）</b>，找到邀請並按「接受」。看不到邀請就截圖給負責人。</li>
+      <li>點負責人傳給你的授權連結 → 登入 Threads → 按「允許」。完成後會回到本頁，顯示一串授權碼，複製後傳給負責人。</li>
+    </ol>
+  </div>
+  <div class="card">
+    <b>步驟 3｜Facebook 粉專（需要兩小步）</b>
+    <ol>
+      <li>負責人會先把你的 Facebook 帳號加成 App 的測試人員。請到 Facebook 的通知或 <b>設定 → 商業整合</b> 接受邀請。看不到邀請就截圖給負責人。</li>
+      <li>點負責人傳給你的授權連結 → 登入 Facebook → 選你要授權的粉專 → 按「繼續」。完成後會回到本頁，顯示授權碼，複製後傳給負責人。</li>
+    </ol>
+  </div>
+  <div class="card">
+    <b>步驟 4｜YouTube、Instagram</b><br>
+    不用授權，做完步驟 1 就好。
+  </div>
+
+  <h2>如果卡住了，請補這些資料給負責人</h2>
+  <ul>
+    <li><b>找不到帳號或抓不到資料：</b>請給完整帳號網址，並說明帳號是否設為私人、是否為專業帳號。</li>
+    <li><b>看不到邀請：</b>請傳「Threads 的網站權限頁」或「Facebook 商業整合頁」截圖。</li>
+    <li><b>授權時出現錯誤：</b>請傳整個畫面截圖（含網址列），<b>不要</b>截到密碼或驗證碼。</li>
+    <li><b>不是粉專管理員：</b>請說明誰是管理員，或改由管理員本人授權。</li>
+    <li><b>想知道我們保存了什麼：</b>直接問負責人，我們可以列給你看。</li>
+  </ul>
+
+  <h2>你的資料與權利</h2>
+  <ul>
+    <li>只用在團隊內部審查，不提供給團隊以外的人，不拿來做廣告或轉賣。</li>
+    <li>資料存放在負責人自己的電腦，網站有登入保護，不是公開網頁。</li>
+    <li><b>隨時可以取消授權：</b>Threads 到 設定 → 帳號 → 網站權限 移除；Facebook 到 設定 → 商業整合 移除。取消後我們讀不到新的資料。</li>
+    <li>你也可以隨時要求刪除我們已保存的你的資料，直接告訴負責人。</li>
+  </ul>
+
+<script>
+(function(){
+  var q = new URLSearchParams(location.search);
+  var code = q.get('code'), err = q.get('error') || q.get('error_reason');
+  if (code) {
+    code = code.replace(/#_$/, '');
+    document.getElementById('code').value = code;
+    document.getElementById('okbox').style.display = 'block';
+    document.getElementById('copy').onclick = function(){
+      var t = document.getElementById('code'); t.select();
+      (navigator.clipboard ? navigator.clipboard.writeText(t.value) : Promise.reject()).then(function(){ document.getElementById('copy').textContent = '已複製'; }, function(){ document.execCommand('copy'); document.getElementById('copy').textContent = '已複製'; });
+    };
+    history.replaceState(null, '', location.pathname); // 把授權碼從網址列移除，避免被瀏覽歷史／截圖帶走
+  } else if (err) {
+    document.getElementById('errmsg').textContent = '原因：' + (q.get('error_description') || err);
+    document.getElementById('errbox').style.display = 'block';
+  }
+})();
+</script>
+</main>
+</body>
+</html>
