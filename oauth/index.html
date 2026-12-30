@@ -48,8 +48,9 @@
 
   <!-- 授權完成後，Meta／Threads 會把使用者帶回這個網址，並在網址上附 code。此處只把它顯示出來，不儲存、不傳送。 -->
   <div class="card codebox" id="okbox">
-    <b>✅ 授權完成！下一步：按下面的按鈕，回到表單送出（授權碼會自動帶入表單裡）。</b>
-    <br><a class="btn" id="formlink2" href="#" target="_blank" rel="noopener">前往表單送出（授權碼已帶入）</a>
+    <b>✅ 授權完成！下一步：填你的名稱，再按按鈕回到表單送出（授權碼會自動帶入表單裡）。</b>
+    <br><input id="who" type="text" placeholder="你的名稱（跟之前表單填的一樣）" style="width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;font:inherit;margin-top:8px">
+    <a class="btn" id="formlink2" href="#" target="_blank" rel="noopener">前往表單送出（授權碼已帶入）</a>
     <p class="small" style="margin:10px 0 4px">如果按鈕沒有自動帶入，也可以手動複製這串授權碼貼到表單的「授權碼」欄：</p>
     <textarea id="code" rows="3" readonly></textarea>
     <button id="copy" type="button">複製授權碼</button>
@@ -84,14 +85,16 @@
   <div class="card">
     <b>步驟 2｜Threads（需要兩小步）</b>
     <ol>
-      <li>負責人會先把你加成 App 的「Threads 測試人員」。接著請到 Threads 的 <b>設定 → 帳號 → 網站權限（Website permissions）</b>，找到邀請並按「接受」。看不到邀請就截圖給負責人。</li>
-      <li>點負責人傳給你的授權連結 → 登入 Threads → 按「允許」。完成後會回到本頁，顯示一串授權碼，複製後傳給負責人。</li>
+      <li><b>先完成步驟 1（填表單）。</b>負責人要有你的 Threads 帳號網址，才能把你加成 App 的「Threads 測試人員」，加好後會<b>通知你</b>。沒收到通知前，下面的授權按鈕還不能用。</li>
+      <li>收到通知後，請到 Threads 的 <b>設定 → 帳號 → 網站權限（Website permissions）</b>，找到邀請並按「接受」。看不到邀請就截圖給負責人。</li>
+      <li>接受後，按這個按鈕 → 登入 Threads → 按「允許」：<br><a class="btn" href="https://threads.com/oauth/authorize?client_id=2940853996297704&amp;redirect_uri=https%3A%2F%2Fcryptopandatw.github.io%2Foauth%2F&amp;scope=threads_basic%2Cthreads_manage_insights&amp;response_type=code">Threads 授權（唯讀）</a></li>
+      <li>完成後會回到本頁，顯示一串授權碼。在綠色框裡填你的名稱，按「前往表單送出」。表單裡「名稱」填同一個、授權碼已自動帶入，其他欄位可以留空，勾「同意」後送出。</li>
     </ol>
   </div>
   <div class="card">
     <b>步驟 3｜Facebook 粉專（需要兩小步）</b>
     <ol>
-      <li>負責人會先把你的 Facebook 帳號加成 App 的測試人員。請到 Facebook 的通知或 <b>設定 → 商業整合</b> 接受邀請。看不到邀請就截圖給負責人。</li>
+      <li><b>先完成步驟 1（填表單）。</b>負責人要有你的資料，才能把你的 Facebook 帳號加成 App 的測試人員，加好後會<b>通知你</b>。（Facebook 的授權按鈕尚未開放，等負責人通知。）收到通知後，請到 Facebook 的通知或 <b>設定 → 商業整合</b> 接受邀請。看不到邀請就截圖給負責人。</li>
       <li>點負責人傳給你的授權連結 → 登入 Facebook → 選你要授權的粉專 → 按「繼續」。完成後會回到本頁，顯示授權碼，複製後傳給負責人。</li>
     </ol>
   </div>
@@ -124,7 +127,10 @@
   if (code) {
     code = code.replace(/#_$/, '');
     document.getElementById('code').value = code;
-    document.getElementById('formlink2').href = 'https://docs.google.com/forms/d/e/1FAIpQLSc6kPQzHs3t8p8kj32MlIiKTQtxxkIbD5Bmi35J3NGFPbUa-A/viewform?usp=pp_url&entry.640136100=' + encodeURIComponent(code);
+    var FORM = 'https://docs.google.com/forms/d/e/1FAIpQLSc6kPQzHs3t8p8kj32MlIiKTQtxxkIbD5Bmi35J3NGFPbUa-A/viewform?usp=pp_url&entry.640136100=' + encodeURIComponent(code);
+    var who = document.getElementById('who'), link = document.getElementById('formlink2');
+    function upd(){ link.href = FORM + (who.value.trim() ? '&entry.460827546=' + encodeURIComponent(who.value.trim()) : ''); }
+    who.addEventListener('input', upd); upd();
     document.getElementById('okbox').style.display = 'block';
     document.getElementById('copy').onclick = function(){
       var t = document.getElementById('code'); t.select();
