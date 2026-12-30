@@ -18,6 +18,7 @@
   .codebox{display:none;background:#ecfdf5;border:1px solid #86efac}
   .codebox.err{background:#fef2f2;border-color:#fca5a5}
   textarea{width:100%;font:15px/1.4 ui-monospace,Consolas,monospace;padding:10px;border:1px solid var(--line);border-radius:8px;resize:none}
+  .btn{display:inline-block;background:var(--acc);color:#fff;border-radius:8px;padding:10px 18px;text-decoration:none;margin-top:10px}
   button{background:var(--acc);color:#fff;border:0;border-radius:8px;padding:10px 18px;font:inherit;cursor:pointer;margin-top:8px}
   table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden;font-size:15px}
   th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
@@ -39,9 +40,17 @@
     我們<b>不會</b>用它替你發文、留言、私訊、按讚、刪除，也<b>不會</b>讀取你的私訊、留言內容或密碼。
   </div>
 
+  <div class="card" style="border-left:5px solid var(--ok)">
+    <b>第一步：先填「成員資料表單」</b><br>
+    把你的各平台帳號網址、IG／FB 的帳號類型填進去，送出就會自動傳給團隊負責人，不用另外傳訊息。
+    <br><a class="btn" id="formlink" href="https://docs.google.com/forms/d/e/1FAIpQLSc6kPQzHs3t8p8kj32MlIiKTQtxxkIbD5Bmi35J3NGFPbUa-A/viewform" target="_blank" rel="noopener">開啟成員資料表單</a>
+  </div>
+
   <!-- 授權完成後，Meta／Threads 會把使用者帶回這個網址，並在網址上附 code。此處只把它顯示出來，不儲存、不傳送。 -->
   <div class="card codebox" id="okbox">
-    <b>✅ 授權完成！請複製下面這串「授權碼」，傳給團隊負責人。</b>
+    <b>✅ 授權完成！下一步：按下面的按鈕，回到表單送出（授權碼會自動帶入表單裡）。</b>
+    <br><a class="btn" id="formlink2" href="#" target="_blank" rel="noopener">前往表單送出（授權碼已帶入）</a>
+    <p class="small" style="margin:10px 0 4px">如果按鈕沒有自動帶入，也可以手動複製這串授權碼貼到表單的「授權碼」欄：</p>
     <textarea id="code" rows="3" readonly></textarea>
     <button id="copy" type="button">複製授權碼</button>
     <div class="small">授權碼只有 1 小時有效、只能用一次，單獨拿到它沒有任何用處；請只傳給團隊負責人，不要貼到公開地方。</div>
@@ -66,7 +75,8 @@
   <div class="card">
     <b>步驟 1｜先把資料傳給團隊負責人</b>
     <ul>
-      <li>你的各平台帳號網址（YouTube 頻道、IG、FB 粉專、Threads）。沒有的平台就說沒有。</li>
+      <li><b>直接在上方的「成員資料表單」填寫</b>，送出後負責人會自動收到，不用另外傳訊息。</li>
+      <li>你的各平台帳號網址（YouTube 頻道、IG、FB 粉專、Threads）。沒有的平台就填「沒有」。</li>
       <li>你的 IG 是不是「專業帳號」？不確定的話，IG → 設定 → 帳號類型和工具 → 切換為專業帳號（免費）。</li>
       <li>你是不是 FB 粉專的<b>管理員</b>？（不是管理員的話無法授權，請告訴負責人。）</li>
     </ul>
@@ -114,6 +124,7 @@
   if (code) {
     code = code.replace(/#_$/, '');
     document.getElementById('code').value = code;
+    document.getElementById('formlink2').href = 'https://docs.google.com/forms/d/e/1FAIpQLSc6kPQzHs3t8p8kj32MlIiKTQtxxkIbD5Bmi35J3NGFPbUa-A/viewform?usp=pp_url&entry.640136100=' + encodeURIComponent(code);
     document.getElementById('okbox').style.display = 'block';
     document.getElementById('copy').onclick = function(){
       var t = document.getElementById('code'); t.select();
