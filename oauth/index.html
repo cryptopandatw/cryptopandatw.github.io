@@ -27,6 +27,30 @@
   ol,ul{padding-left:22px}
   li{margin:4px 0}
   .small{font-size:14px;color:var(--mute)}
+  .urlbox{display:block;width:100%;margin:8px 0 4px;padding:10px;border:2px solid var(--acc);border-radius:8px;font:15px ui-monospace,Consolas,monospace;background:#eff6ff}
+  .shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin-top:14px}
+  .shot{position:relative;border:1px solid var(--line);border-radius:12px;padding:12px;background:#fafafa}
+  .shot .num{position:absolute;top:-10px;left:-8px;background:#dc2626;color:#fff;width:26px;height:26px;border-radius:50%;text-align:center;line-height:26px;font-weight:700}
+  .shot .cap{font-size:14px;font-weight:600;margin:4px 0 8px;line-height:1.5}
+  .mock{background:#fff;border:1px solid #d1d5db;border-radius:8px;overflow:hidden;font-size:13px}
+  .mock .bar{background:#e5e7eb;padding:6px 8px;display:flex;align-items:center;gap:5px}
+  .mock .dot{width:8px;height:8px;border-radius:50%;background:#9ca3af;display:inline-block}
+  .mock .url{margin-left:6px;background:#fff;border-radius:10px;padding:1px 8px;font-size:11px;color:#374151}
+  .mock .pg{padding:10px}
+  .mock .pg.center{text-align:center}
+  .mock .title{font-weight:700;margin-bottom:8px}
+  .mock .tabs{display:flex;gap:10px;border-bottom:1px solid var(--line);padding-bottom:6px;margin-bottom:8px;color:#6b7280}
+  .mock .tabs .on{color:#111;font-weight:700;border-bottom:2px solid #111}
+  .mock .row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+  .mock .mute2{color:#6b7280;font-size:12px;margin-top:2px}
+  .mock .pill{display:inline-block;background:#111;color:#fff;border-radius:14px;padding:4px 12px;white-space:nowrap}
+  .mock .pill.blue{background:var(--acc)}
+  .hl{outline:3px solid #dc2626;outline-offset:2px;border-radius:6px;color:#dc2626;font-weight:700}
+  .mock .pill.hl{color:#fff;background:#dc2626}
+  .mock .arrow{font-size:18px;color:#6b7280;margin:4px 0}
+  .mock .consent{border:1px solid var(--line);border-radius:8px;padding:8px;text-align:left;line-height:1.7}
+  .mock .okm{background:#ecfdf5;border:1px solid #86efac;border-radius:8px;padding:8px}
+  .mock .inp{border:2px solid #dc2626;border-radius:6px;padding:6px;margin:6px 0;color:#6b7280;background:#fff}
 </style>
 </head>
 <body>
@@ -86,10 +110,38 @@
     <b>步驟 2｜Threads（需要兩小步）</b>
     <ol>
       <li><b>先完成步驟 1（填表單）。</b>負責人要有你的 Threads 帳號網址，才能把你加成 App 的「Threads 測試人員」，加好後會<b>通知你</b>。沒收到通知前，下面的授權按鈕還不能用。</li>
-      <li>收到通知後，請到 Threads 的 <b>設定 → 帳號 → 網站權限（Website permissions）</b>，找到邀請並按「接受」。看不到邀請就截圖給負責人。</li>
+      <li>收到通知後，<b>用電腦或手機的瀏覽器</b>打開下面這個網址（要先登入 Threads），切到<b>「邀請」</b>分頁，按「接受」。看不到邀請就截圖給負責人。<br><input class="urlbox" readonly value="https://www.threads.com/settings/website_permissions" onclick="this.select()"><span class="small">網頁版選單位置：設定 →「更多設定」→「網站權限」。<b>不是</b>在「帳號」裡面。App 版選單位置可能不同，建議直接用瀏覽器開上面的網址。</span></li>
       <li>接受後，按這個按鈕 → 登入 Threads → 按「允許」：<br><a class="btn" href="https://threads.com/oauth/authorize?client_id=2940853996297704&amp;redirect_uri=https%3A%2F%2Fcryptopandatw.github.io%2Foauth%2F&amp;scope=threads_basic%2Cthreads_manage_insights&amp;response_type=code">Threads 授權（唯讀）</a></li>
       <li>完成後會回到本頁，顯示一串授權碼。在綠色框裡填你的名稱，按「前往表單送出」。表單裡「名稱」填同一個、授權碼已自動帶入，其他欄位可以留空，勾「同意」後送出。</li>
     </ol>
+    <div class="shots">
+      <div class="shot"><div class="num">1</div>
+        <div class="cap">用瀏覽器打開網址，進入「網站權限」頁</div>
+        <div class="mock">
+          <div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="url">threads.com/settings/website_permissions</span></div>
+          <div class="pg"><div class="title">← 網站權限</div>
+            <div class="tabs"><span>使用中</span><span>已到期</span><span>已移除</span><span class="hl">邀請 ①</span></div>
+            <div class="mute2">按右邊的「邀請」分頁</div></div>
+        </div></div>
+      <div class="shot"><div class="num">2</div>
+        <div class="cap">在「邀請」分頁找到 panda-reels-publisher，按「接受」</div>
+        <div class="mock"><div class="pg"><div class="title">← 網站權限</div>
+          <div class="tabs"><span>使用中</span><span>已到期</span><span>已移除</span><span class="on">邀請</span></div>
+          <div class="row"><div><b>panda-reels-publisher</b><div class="mute2">邀請你成為測試人員</div></div><span class="pill hl">接受 ②</span></div>
+        </div></div></div>
+      <div class="shot"><div class="num">3</div>
+        <div class="cap">回到本頁，按藍色「Threads 授權（唯讀）」按鈕 → 登入 → 按「允許」</div>
+        <div class="mock"><div class="pg center">
+          <div class="pill blue">Threads 授權（唯讀）</div><div class="arrow">↓</div>
+          <div class="consent"><div class="mute2">panda-reels-publisher 想要：</div><div>✔ 讀取你的個人檔案與貼文</div><div>✔ 讀取貼文的觀看數據</div><div class="pill hl">允許 ③</div></div>
+        </div></div></div>
+      <div class="shot"><div class="num">4</div>
+        <div class="cap">自動回到本頁：填名稱 → 按「前往表單送出」→ 勾同意送出</div>
+        <div class="mock"><div class="pg"><div class="okm">✅ 授權完成！
+          <div class="inp">你的名稱 ____（④ 填這裡）</div>
+          <div class="pill blue">前往表單送出（授權碼已帶入）</div></div></div></div></div>
+    </div>
+    <p class="small">以上為示意圖，實際畫面的字樣可能略有不同；步驟一樣。</p>
   </div>
   <div class="card">
     <b>步驟 3｜Facebook 粉專（需要兩小步）</b>
