@@ -148,8 +148,9 @@
   <div class="card">
     <b>步驟 3｜Facebook 粉專授權（第二階段：收到負責人通知後才做，現在不用做）</b>
     <ol>
-      <li><b>先完成步驟 1（填表單）。</b>負責人要有你的資料，才能把你的 Facebook 帳號加成 App 的測試人員，加好後會<b>通知你</b>。（Facebook 的授權按鈕尚未開放，等負責人通知。）收到通知後，請到 Facebook 的通知或 <b>設定 → 商業整合</b> 接受邀請。看不到邀請就截圖給負責人。</li>
-      <li>點負責人傳給你的授權連結 → 登入 Facebook → 選你要授權的粉專 → 按「繼續」。完成後會回到本頁，顯示授權碼，複製後傳給負責人。</li>
+      <li><b>先完成步驟 1（填表單）。</b>負責人要有你的資料，才能把你的 Facebook 帳號加成 App 的測試人員，加好後會<b>通知你</b>。收到通知後，請到 Facebook 的<b>通知</b>（紅點）找「panda-reels-publisher」的邀請並接受；找不到的話，用瀏覽器開 <b>developers.facebook.com/requests</b>。看不到邀請就截圖給負責人。</li>
+      <li>接受邀請後，才按這個按鈕 → 登入 Facebook → 選你要授權的<b>粉絲專頁</b>（只勾要追蹤的那個）→ 按「繼續」（沒被邀請就按會顯示錯誤）：<br><a class="btn" href="https://www.facebook.com/v21.0/dialog/oauth?client_id=1129728396337195&amp;redirect_uri=https%3A%2F%2Fcryptopandatw.github.io%2Foauth%2F&amp;scope=pages_show_list%2Cpages_read_engagement%2Cread_insights&amp;response_type=code&amp;state=fb">Facebook 授權（唯讀）</a></li>
+      <li>完成後會回到本頁，顯示授權碼。流程跟 Threads 一樣：填名稱 → 按「前往表單送出」→ 送出。</li>
     </ol>
   </div>
   <div class="card">
@@ -181,7 +182,7 @@
   if (code) {
     code = code.replace(/#_$/, '');
     document.getElementById('code').value = code;
-    var FORM = 'https://docs.google.com/forms/d/e/1FAIpQLScxGQqiISVnhoaa6CUXbythITsVlPu1JrsKvn_KFsRku65f7A/viewform?usp=pp_url&entry.413636942=' + encodeURIComponent(code) + '&entry.714723935=Threads';
+    var FORM = 'https://docs.google.com/forms/d/e/1FAIpQLScxGQqiISVnhoaa6CUXbythITsVlPu1JrsKvn_KFsRku65f7A/viewform?usp=pp_url&entry.413636942=' + encodeURIComponent(code) + '&entry.714723935=' + (q.get('state') === 'fb' ? 'Facebook' : 'Threads');
     var who = document.getElementById('who'), link = document.getElementById('formlink2');
     function upd(){ link.href = FORM + (who.value.trim() ? '&entry.1588117382=' + encodeURIComponent(who.value.trim()) : ''); }
     who.addEventListener('input', upd); upd();
